@@ -39,5 +39,16 @@
         "path": "./syntaxes/agsscript.tmLanguage.json"
       }
     ]
+  },
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.100.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3",
+    "vscode": "^1.1.37"
   }
 }

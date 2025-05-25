@@ -1,0 +1,41 @@
+import * as vscode from "vscode"
+
+export const activate = (context: vscode.ExtensionContext) => {
+  const agsScriptProvider = vscode.languages.registerFoldingRangeProvider(
+    "agsscript",
+    {
+      provideFoldingRanges(document) {
+        const ranges: vscode.FoldingRange[] = []
+        const stack: { start: number; elseLine?: number }[] = []
+
+        for (let i = 0; i < document.lineCount; i++) {
+          const line = document.lineAt(i).text.trim()
+          if (/^#if(n?(ver|def))\b/.test(line)) {
+            stack.push({ start: i })
+          } else if (/^#else\b/.test(line) && stack.length > 0) {
+            const current = stack[stack.length - 1]
+            if (current.elseLine === undefined) {
+              // Fold #if ... #else
+              ranges.push(new vscode.FoldingRange(current.start, i - 1))
+              current.elseLine = i
+            }
+          } else if (/^#endif\b/.test(line) && stack.length > 0) {
+            const current = stack.pop()!
+            if (current.elseLine !== undefined) {
+              // Fold #else ... #endif
+              ranges.push(new vscode.FoldingRange(current.elseLine, i))
+            } else {
+              // Fold #if ... #endif (no #else)
+              ranges.push(new vscode.FoldingRange(current.start, i))
+            }
+          }
+        }
+        return ranges
+      }
+    }
+  )
+
+  context.subscriptions.push(agsScriptProvider)
+}
+
+export const deactivate = () => {}
