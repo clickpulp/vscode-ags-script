@@ -1,7 +1,10 @@
 {
     "name": "AGS Script",
     "scopeName": "source.agsscript",
-    "fileTypes": ["asc", "ash"],
+    "fileTypes": [
+        "asc",
+        "ash"
+    ],
     "patterns": [
         {
             "include": "#comments"
@@ -59,7 +62,15 @@
             "patterns": [
                 {
                     "name": "meta.preprocessor.agsscript",
-                    "match": "^\\s*(#(define|ifdef|ifndef|ifver|ifnver|error|region|endregion))\\b"
+                    "match": "^\\s*(#)(\\w+)",
+                    "captures": {
+                        "1": {
+                            "name": "keyword.control.preprocessor.agsscript"
+                        },
+                        "2": {
+                            "name": "keyword.control.preprocessor.agsscript"
+                        }
+                    }
                 },
                 {
                     "name": "meta.preprocessor.version.agsscript",
@@ -181,4 +192,4 @@
             ]
         }
     }
-} 
+}

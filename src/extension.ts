@@ -4,7 +4,7 @@ export const activate = (context: vscode.ExtensionContext) => {
   const agsScriptProvider = vscode.languages.registerFoldingRangeProvider(
     "agsscript",
     {
-      provideFoldingRanges(document) {
+      provideFoldingRanges: async function (document) {
         const ranges: vscode.FoldingRange[] = []
         const stack: { start: number; elseLine?: number }[] = []
 
@@ -30,7 +30,23 @@ export const activate = (context: vscode.ExtensionContext) => {
             }
           }
         }
-        return ranges
+
+        // Get default folding ranges (e.g., from language-configuration.json)
+        const defaultRanges = await vscode.commands.executeCommand<
+          vscode.FoldingRange[]
+        >("vscode.executeFoldingRangeProvider", document.uri)
+        // Merge and deduplicate ranges
+        const allRanges = [...ranges]
+        if (defaultRanges) {
+          for (const r of defaultRanges) {
+            if (
+              !allRanges.some((x) => x.start === r.start && x.end === r.end)
+            ) {
+              allRanges.push(r)
+            }
+          }
+        }
+        return allRanges
       }
     }
   )
