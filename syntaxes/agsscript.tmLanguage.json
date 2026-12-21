@@ -1,104 +1,113 @@
 {
     "name": "AGS Script",
     "scopeName": "source.agsscript",
-    "fileTypes": [
-        "asc",
-        "ash"
-    ],
+    "fileTypes": ["asc", "ash"],
     "patterns": [
-        {
-            "include": "#comments"
-        },
-        {
-            "include": "#preprocessor"
-        },
-        {
-            "include": "#keywords"
-        },
-        {
-            "include": "#types"
-        },
-        {
-            "include": "#strings"
-        },
-        {
-            "include": "#numbers"
-        },
-        {
-            "include": "#operators"
-        },
-        {
-            "include": "#functions"
-        },
-        {
-            "include": "#variables"
-        },
-        {
-            "include": "#identifiers"
-        }
+        { "include": "#comments" },
+        { "include": "#preprocessor" },
+        { "include": "#strings" },
+        { "include": "#chars" },
+        { "include": "#numbers" },
+        { "include": "#keywords" },
+        { "include": "#types" },
+        { "include": "#operators" },
+        { "include": "#punctuation" },
+        { "include": "#function-calls" },
+        { "include": "#identifiers" }
     ],
     "repository": {
         "comments": {
             "patterns": [
                 {
+                    "comment": "Block comments do not nest in AGS Script.",
                     "name": "comment.block.agsscript",
                     "begin": "/\\*",
                     "end": "\\*/",
-                    "patterns": [
-                        {
-                            "name": "comment.block.agsscript",
-                            "begin": "/\\*",
-                            "end": "\\*/"
-                        }
-                    ]
+                    "beginCaptures": { "0": { "name": "punctuation.definition.comment.begin.agsscript" } },
+                    "endCaptures": { "0": { "name": "punctuation.definition.comment.end.agsscript" } }
                 },
                 {
                     "name": "comment.line.double-slash.agsscript",
-                    "match": "//.*$"
+                    "begin": "//",
+                    "end": "$",
+                    "beginCaptures": { "0": { "name": "punctuation.definition.comment.agsscript" } }
                 }
             ]
         },
         "preprocessor": {
             "patterns": [
                 {
+                    "name": "meta.preprocessor.macro.agsscript",
+                    "begin": "^\\s*(#)\\s*(define|undef)\\b\\s*([A-Za-z_]\\w*)?",
+                    "end": "$",
+                    "beginCaptures": {
+                        "1": { "name": "punctuation.definition.directive.agsscript" },
+                        "2": { "name": "keyword.control.directive.agsscript" },
+                        "3": { "name": "entity.name.function.preprocessor.agsscript" }
+                    },
+                    "patterns": [
+                        { "include": "#comments" },
+                        { "include": "#strings" },
+                        { "include": "#chars" },
+                        { "include": "#numbers" },
+                        { "include": "#keywords" },
+                        { "include": "#types" },
+                        { "include": "#operators" }
+                    ]
+                },
+                {
+                    "name": "meta.preprocessor.conditional.agsscript",
+                    "begin": "^\\s*(#)\\s*(ifdef|ifndef)\\b",
+                    "end": "$",
+                    "beginCaptures": {
+                        "1": { "name": "punctuation.definition.directive.agsscript" },
+                        "2": { "name": "keyword.control.directive.conditional.agsscript" }
+                    },
+                    "patterns": [
+                        { "include": "#comments" },
+                        { "name": "entity.name.function.preprocessor.agsscript", "match": "[A-Za-z_]\\w*" }
+                    ]
+                },
+                {
+                    "name": "meta.preprocessor.conditional.version.agsscript",
+                    "begin": "^\\s*(#)\\s*(ifver|ifnver)\\b",
+                    "end": "$",
+                    "beginCaptures": {
+                        "1": { "name": "punctuation.definition.directive.agsscript" },
+                        "2": { "name": "keyword.control.directive.conditional.agsscript" }
+                    },
+                    "patterns": [
+                        { "include": "#comments" },
+                        { "name": "constant.numeric.version.agsscript", "match": "\\d+(?:\\.\\d+)*" }
+                    ]
+                },
+                {
                     "name": "meta.preprocessor.agsscript",
-                    "match": "^\\s*(#)(\\w+)",
+                    "match": "^\\s*(#)\\s*(else|endif)\\b",
                     "captures": {
-                        "1": {
-                            "name": "keyword.control.preprocessor.agsscript"
-                        },
-                        "2": {
-                            "name": "keyword.control.preprocessor.agsscript"
-                        }
+                        "1": { "name": "punctuation.definition.directive.agsscript" },
+                        "2": { "name": "keyword.control.directive.conditional.agsscript" }
                     }
                 },
                 {
-                    "name": "meta.preprocessor.version.agsscript",
-                    "match": "\\b\\d+\\.\\d+\\.\\d+\\b"
-                }
-            ]
-        },
-        "keywords": {
-            "patterns": [
-                {
-                    "name": "keyword.control.agsscript",
-                    "match": "\\b(if|else|while|do|for|switch|case|default|break|continue|return)\\b"
+                    "name": "meta.preprocessor.diagnostic.agsscript",
+                    "begin": "^\\s*(#)\\s*(error)\\b",
+                    "end": "$",
+                    "beginCaptures": {
+                        "1": { "name": "punctuation.definition.directive.agsscript" },
+                        "2": { "name": "keyword.control.directive.diagnostic.agsscript" }
+                    },
+                    "contentName": "string.unquoted.agsscript"
                 },
                 {
-                    "name": "keyword.other.agsscript",
-                    "match": "\\b(struct|enum|extends|static|readonly|managed|import|export|const|new|this|protected|writeprotected|noloopcheck|function|attribute)\\b"
-                },
-                {
-                    "name": "constant.language.agsscript",
-                    "match": "\\b(true|false)\\b"
-                }
-            ]
-        },
-        "types": {
-            "patterns": [
-                {
-                    "name": "storage.type.agsscript",
-                    "match": "\\b(int|float|string|String|bool|void|char|short)\\b"
+                    "name": "meta.preprocessor.region.agsscript",
+                    "begin": "^\\s*(#)\\s*(region|endregion|sectionstart|sectionend)\\b",
+                    "end": "$",
+                    "beginCaptures": {
+                        "1": { "name": "punctuation.definition.directive.agsscript" },
+                        "2": { "name": "keyword.control.directive.agsscript" }
+                    },
+                    "contentName": "entity.name.section.agsscript"
                 }
             ]
         },
@@ -107,79 +116,188 @@
                 {
                     "name": "string.quoted.double.agsscript",
                     "begin": "\"",
-                    "end": "\"",
+                    "end": "\"|$",
+                    "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.agsscript" } },
+                    "endCaptures": { "0": { "name": "punctuation.definition.string.end.agsscript" } },
                     "patterns": [
+                        { "include": "#escapes" },
                         {
-                            "name": "constant.character.escape.agsscript",
-                            "match": "\\\\."
+                            "comment": "Format specifiers used by __format parameters (e.g. Display, String.Format)",
+                            "name": "constant.other.placeholder.agsscript",
+                            "match": "%[-+ #0]*(?:\\d+|\\*)?(?:\\.(?:\\d+|\\*))?[cdisfxXoeEgGpu%]"
                         }
                     ]
+                }
+            ]
+        },
+        "chars": {
+            "patterns": [
+                {
+                    "name": "string.quoted.single.agsscript",
+                    "begin": "'",
+                    "end": "'|$",
+                    "beginCaptures": { "0": { "name": "punctuation.definition.string.begin.agsscript" } },
+                    "endCaptures": { "0": { "name": "punctuation.definition.string.end.agsscript" } },
+                    "patterns": [
+                        { "include": "#escapes" }
+                    ]
+                }
+            ]
+        },
+        "escapes": {
+            "patterns": [
+                {
+                    "name": "constant.character.escape.agsscript",
+                    "match": "\\\\(?:[0-7]{1,3}|x[0-9A-Fa-f]+|['\"?\\\\abefnrtv])"
+                },
+                {
+                    "name": "invalid.illegal.unknown-escape.agsscript",
+                    "match": "\\\\."
                 }
             ]
         },
         "numbers": {
+            "comment": "A single quote may be used as a digit separator. Order matters: hex, then float, then integer.",
             "patterns": [
                 {
-                    "name": "constant.numeric.integer.agsscript",
-                    "match": "\\b\\d+\\b"
+                    "name": "constant.numeric.integer.hexadecimal.agsscript",
+                    "match": "\\b0[xX][0-9A-Fa-f](?:'?[0-9A-Fa-f])*\\b"
                 },
                 {
                     "name": "constant.numeric.float.agsscript",
-                    "match": "\\b\\d+\\.\\d*\\b"
+                    "match": "(?:\\b\\d(?:'?\\d)*\\.(?:\\d(?:'?\\d)*)?|(?<![\\w.])\\.\\d(?:'?\\d)*)(?:[eE][+-]?\\d+)?|\\b\\d(?:'?\\d)*[eE][+-]?\\d+\\b"
+                },
+                {
+                    "name": "constant.numeric.integer.agsscript",
+                    "match": "\\b\\d(?:'?\\d)*\\b"
+                }
+            ]
+        },
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.agsscript",
+                    "match": "\\b(if|else|while|do|for|switch|case|default|break|continue|return|fallthrough)\\b"
+                },
+                {
+                    "name": "keyword.operator.new.agsscript",
+                    "match": "\\bnew\\b"
+                },
+                {
+                    "name": "keyword.operator.cast.agsscript",
+                    "match": "\\bas\\b"
+                },
+                {
+                    "name": "storage.type.struct.agsscript",
+                    "match": "\\b(struct|enum|attribute)\\b"
+                },
+                {
+                    "name": "storage.modifier.agsscript",
+                    "match": "\\b(autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format)\\b"
+                },
+                {
+                    "name": "variable.language.agsscript",
+                    "match": "\\b(this|base)\\b"
+                },
+                {
+                    "name": "constant.language.null.agsscript",
+                    "match": "\\bnull\\b"
+                },
+                {
+                    "comment": "Not compiler keywords: 'enum bool { false, true }' in agsdefns.sh",
+                    "name": "constant.language.boolean.agsscript",
+                    "match": "\\b(true|false)\\b"
+                }
+            ]
+        },
+        "types": {
+            "patterns": [
+                {
+                    "name": "storage.type.builtin.agsscript",
+                    "match": "\\b(char|short|int|long|float|string|void)\\b"
+                },
+                {
+                    "comment": "Defined in agsdefns.sh: 'bool' (enum), 'String' (managed struct), 'function' (#define function int)",
+                    "name": "storage.type.agsscript",
+                    "match": "\\b(bool|String|function)\\b"
                 }
             ]
         },
         "operators": {
+            "comment": "Longest tokens first so that e.g. '<<=' is not split into '<' '<='.",
             "patterns": [
                 {
-                    "name": "keyword.operator.agsscript",
-                    "match": "\\+\\+|--|\\+|-|\\*|/|%|==|!=|<|>|<=|>=|&&|\\|\\||!|~|&|\\||\\^|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|="
+                    "name": "keyword.operator.assignment.compound.agsscript",
+                    "match": "<<=|>>=|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^="
+                },
+                {
+                    "name": "keyword.operator.bitwise.shift.agsscript",
+                    "match": "<<|>>"
+                },
+                {
+                    "name": "keyword.operator.comparison.agsscript",
+                    "match": "==|!=|<=|>=|<|>"
+                },
+                {
+                    "name": "keyword.operator.logical.agsscript",
+                    "match": "&&|\\|\\||!"
+                },
+                {
+                    "name": "keyword.operator.increment-decrement.agsscript",
+                    "match": "\\+\\+|--"
+                },
+                {
+                    "name": "keyword.operator.assignment.agsscript",
+                    "match": "="
+                },
+                {
+                    "name": "keyword.operator.bitwise.agsscript",
+                    "match": "[&|^~]"
+                },
+                {
+                    "name": "keyword.operator.arithmetic.agsscript",
+                    "match": "[-+*/%]"
+                },
+                {
+                    "name": "keyword.operator.scope-resolution.agsscript",
+                    "match": "::"
+                },
+                {
+                    "name": "keyword.operator.ternary.agsscript",
+                    "match": "[?:]"
                 }
             ]
         },
-        "functions": {
+        "punctuation": {
             "patterns": [
-                {
-                    "name": "meta.function.agsscript",
-                    "begin": "(?<=\\b)([a-zA-Z_]\\w*)\\s*\\(",
-                    "end": "\\)",
-                    "beginCaptures": {
-                        "1": {
-                            "name": "entity.name.function.agsscript"
-                        }
-                    },
-                    "patterns": [
-                        {
-                            "include": "#expressions"
-                        }
-                    ]
-                }
+                { "name": "keyword.operator.variadic.agsscript", "match": "\\.\\.\\." },
+                { "name": "punctuation.accessor.agsscript", "match": "\\." },
+                { "name": "punctuation.separator.delimiter.agsscript", "match": "," },
+                { "name": "punctuation.terminator.statement.agsscript", "match": ";" },
+                { "name": "punctuation.section.block.begin.agsscript", "match": "\\{" },
+                { "name": "punctuation.section.block.end.agsscript", "match": "\\}" },
+                { "name": "punctuation.section.parens.begin.agsscript", "match": "\\(" },
+                { "name": "punctuation.section.parens.end.agsscript", "match": "\\)" },
+                { "name": "punctuation.section.brackets.begin.agsscript", "match": "\\[" },
+                { "name": "punctuation.section.brackets.end.agsscript", "match": "\\]" }
             ]
         },
-        "variables": {
+        "function-calls": {
+            "comment": "Name directly followed by '('. Keywords are matched earlier, so 'if (' and 'while (' are not caught here.",
             "patterns": [
                 {
-                    "name": "variable.other.agsscript",
-                    "match": "\\b([a-zA-Z_]\\w*)\\b"
-                }
-            ]
-        },
-        "expressions": {
-            "patterns": [
-                {
-                    "include": "#strings"
+                    "match": "\\b([A-Za-z_]\\w*)\\s*(::)\\s*([A-Za-z_]\\w*)(?=\\s*\\()",
+                    "captures": {
+                        "1": { "name": "entity.name.type.agsscript" },
+                        "2": { "name": "keyword.operator.scope-resolution.agsscript" },
+                        "3": { "name": "entity.name.function.agsscript" }
+                    }
                 },
                 {
-                    "include": "#numbers"
-                },
-                {
-                    "include": "#operators"
-                },
-                {
-                    "include": "#functions"
-                },
-                {
-                    "include": "#variables"
+                    "match": "\\b([A-Za-z_]\\w*)(?=\\s*\\()",
+                    "captures": {
+                        "1": { "name": "entity.name.function.agsscript" }
+                    }
                 }
             ]
         },
@@ -187,7 +305,7 @@
             "patterns": [
                 {
                     "name": "variable.other.agsscript",
-                    "match": "\\b[a-zA-Z_]\\w*\\b"
+                    "match": "\\b[A-Za-z_]\\w*\\b"
                 }
             ]
         }
