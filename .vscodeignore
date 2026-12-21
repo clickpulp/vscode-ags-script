@@ -4,3 +4,5 @@
 vsc-extension-quickstart.md
 .claude/**
 CLAUDE.md
+src/test/**
+out/test/**

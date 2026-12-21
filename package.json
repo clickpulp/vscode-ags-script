@@ -43,12 +43,15 @@
   "main": "./out/extension.js",
   "scripts": {
     "vscode:prepublish": "npm run compile",
-    "compile": "tsc -p ./"
+    "compile": "tsc -p ./",
+    "test": "npm run compile && node --test \"out/test/*.test.js\"",
+    "test:integration": "npm run compile && node out/test/integration/runTest.js"
   },
   "devDependencies": {
+    "@types/node": "^20.19.43",
     "@types/vscode": "^1.100.0",
+    "@vscode/test-electron": "^3.1.0",
     "prettier": "^3.5.3",
-    "typescript": "^5.8.3",
-    "vscode": "^1.1.37"
+    "typescript": "^5.8.3"
   }
 }
