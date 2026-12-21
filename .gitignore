@@ -2,3 +2,5 @@ node_modules
 *.vsix
 .env
 out
+.claude/
+CLAUDE.md
