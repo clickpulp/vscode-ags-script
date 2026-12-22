@@ -7,3 +7,4 @@ CLAUDE.md
 src/**
 tsconfig.json
 out/test/**
+.github/**

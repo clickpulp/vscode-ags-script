@@ -46,12 +46,15 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "test": "npm run compile && node --test \"out/test/*.test.js\"",
-    "test:integration": "npm run compile && node out/test/integration/runTest.js"
+    "test:integration": "npm run compile && node out/test/integration/runTest.js",
+    "package": "vsce package",
+    "format:check": "prettier --check src"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
     "@types/vscode": "^1.100.0",
     "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
     "prettier": "^3.5.3",
     "typescript": "^5.8.3"
   }

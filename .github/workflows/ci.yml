@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # node --test with a glob pattern needs Node 21 or later.
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Check grammar and language configuration parse
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('syntaxes/agsscript.tmLanguage.json', 'utf8'))"
+          node -e "require('vm').runInNewContext('(' + require('fs').readFileSync('language-configuration.json', 'utf8') + ')')"
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Cache VS Code download
+        uses: actions/cache@v4
+        with:
+          path: .vscode-test
+          key: vscode-test-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Integration test
+        # VS Code needs a display; xvfb provides a virtual one.
+        run: xvfb-run -a npm run test:integration
+
+      - name: Package extension
+        run: npm run package
+
+      - name: Upload VSIX
+        uses: actions/upload-artifact@v4
+        with:
+          name: vsix
+          path: "*.vsix"
+          if-no-files-found: error
