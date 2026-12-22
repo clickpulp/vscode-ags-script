@@ -6,11 +6,15 @@ All notable changes to the AGS Script Language extension are documented in this 
 
 ### Changed
 
+- Renamed the extension to "AGS Scripting Language".
+- Set the publisher to `clickpulp`. The extension ID is now `clickpulp.vscode-ags-script`; VS Code treats it as a new extension, so uninstall earlier alpha builds (`undefined_publisher.vscode-ags-script`) after installing this one.
+- The `.vsix` no longer includes TypeScript sources or `tsconfig.json`.
 - Replaced the deprecated `vscode` development dependency with `@types/vscode`.
 
 ### Added
 
 - Unit tests for code folding (`npm test`) and an integration test that runs the extension in VS Code (`npm run test:integration`).
+- F5 now compiles before launching the Extension Development Host.
 
 ## [1.0.0-alpha.2] - 2026-12-21
 

@@ -47,7 +47,6 @@ None.
 ## Known Issues
 
 * No icon in extension
-* Name should be "AGS Scripting Language"
 * When saving the game in the AGS Editor, any changes in `Game.agf` get reverted because it doesn't reload the file.
 
 Report issues or suggestions in [this repository](https://github.com/clickpulp/vscode-ags-script/issues) or the [AGS Forums thread](https://www.adventuregamestudio.co.uk/forums/modules-plugins-tools/tool-ags-script-extension-for-visual-studio-code-1-0-0-alpha-0).
@@ -61,7 +60,7 @@ npm test                  # unit tests
 npm run test:integration  # runs the extension in a downloaded copy of VS Code
 ```
 
-Press F5 in VS Code to launch an Extension Development Host with the extension loaded (compile first).
+Press F5 in VS Code to compile and launch an Extension Development Host with the extension loaded.
 
 ## Release Notes
 

@@ -4,5 +4,6 @@
 vsc-extension-quickstart.md
 .claude/**
 CLAUDE.md
-src/test/**
+src/**
+tsconfig.json
 out/test/**
