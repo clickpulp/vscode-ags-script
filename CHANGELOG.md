@@ -1,9 +1,49 @@
 # Change Log
 
-All notable changes to the "ags-script" extension will be documented in this file.
-
-Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
+All notable changes to the AGS Script Language extension are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
-- Initial release
+### Changed
+
+- Replaced the deprecated `vscode` development dependency with `@types/vscode`.
+
+### Added
+
+- Unit tests for code folding (`npm test`) and an integration test that runs the extension in VS Code (`npm run test:integration`).
+
+## [1.0.0-alpha.2] - 2026-12-21
+
+### Fixed
+
+- Code folding never worked in 1.0.0-alpha.1: the folding provider called itself without end, so scripts never folded and the extension host stayed busy while an `.asc` or `.ash` file was open.
+
+### Added
+
+- Folding for `#region` … `#endregion`, `{ }` blocks (ignoring braces in strings, character literals and comments) and multi-line `/* */` comments, alongside preprocessor conditionals.
+
+## [1.0.0-alpha.1] - 2026-12-21
+
+### Changed
+
+- Replaced the syntax grammar with the one from the AGS 4 compiler:
+  - Highlighting for preprocessor directives: `#define`/`#undef`, `#ifdef`/`#ifndef`, `#ifver`/`#ifnver`, `#error`, `#region`/`#endregion`
+  - Character literals, escape sequences (unknown escapes flagged) and `%d`-style format placeholders
+  - Hex numbers and `'` digit separators; floats no longer split at the dot
+  - Operators matched longest first (`<=`, `<<=`), plus `::` and `?:`
+  - Block comments no longer nest, matching the compiler
+  - AGS 4 keywords: `fallthrough`, `as`, `base`, `null`, `autoptr`, `builtin`, `_tryimport`, `internalstring`, `managedbase`, `overridable`, `override`, `__format`, and the `long` type
+  - Function-call highlighting no longer breaks on nested parentheses
+
+### Added
+
+- Folding for preprocessor conditionals (`#ifdef`/`#ifndef`/`#ifver`/`#ifnver` … `#else` … `#endif`). Broken in this release; fixed in 1.0.0-alpha.2.
+
+## [1.0.0-alpha.0] - 2025-05-23
+
+- Initial test release with syntax highlighting for AGS 3.x and AGS 4 scripts.
+
+[Unreleased]: https://github.com/clickpulp/vscode-ags-script/compare/v1.0.0-alpha.2...HEAD
+[1.0.0-alpha.2]: https://github.com/clickpulp/vscode-ags-script/compare/v1.0.0-alpha.1...v1.0.0-alpha.2
+[1.0.0-alpha.1]: https://github.com/clickpulp/vscode-ags-script/compare/v1.0.0-alpha.0...v1.0.0-alpha.1
+[1.0.0-alpha.0]: https://github.com/clickpulp/vscode-ags-script/releases/tag/v1.0.0-alpha.0
