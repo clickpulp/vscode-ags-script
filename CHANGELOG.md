@@ -1,8 +1,10 @@
 # Change Log
 
-All notable changes to the AGS Script Language extension are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/).
+All notable changes to the AGS Scripting Language extension are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
+
+## [1.0.0-alpha.3] - 2026-12-21
 
 ### Changed
 
@@ -15,6 +17,7 @@ All notable changes to the AGS Script Language extension are documented in this 
 
 - Unit tests for code folding (`npm test`) and an integration test that runs the extension in VS Code (`npm run test:integration`).
 - F5 now compiles before launching the Extension Development Host.
+- GitHub Actions CI: formatting, unit and integration tests, and packaging on every push and pull request.
 
 ## [1.0.0-alpha.2] - 2026-12-21
 
@@ -47,7 +50,8 @@ All notable changes to the AGS Script Language extension are documented in this 
 
 - Initial test release with syntax highlighting for AGS 3.x and AGS 4 scripts.
 
-[Unreleased]: https://github.com/clickpulp/vscode-ags-script/compare/v1.0.0-alpha.2...HEAD
+[Unreleased]: https://github.com/clickpulp/vscode-ags-script/compare/v1.0.0-alpha.3...HEAD
+[1.0.0-alpha.3]: https://github.com/clickpulp/vscode-ags-script/compare/v1.0.0-alpha.2...v1.0.0-alpha.3
 [1.0.0-alpha.2]: https://github.com/clickpulp/vscode-ags-script/compare/v1.0.0-alpha.1...v1.0.0-alpha.2
 [1.0.0-alpha.1]: https://github.com/clickpulp/vscode-ags-script/compare/v1.0.0-alpha.0...v1.0.0-alpha.1
 [1.0.0-alpha.0]: https://github.com/clickpulp/vscode-ags-script/releases/tag/v1.0.0-alpha.0
