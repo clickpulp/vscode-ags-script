@@ -4,6 +4,17 @@ All notable changes to the AGS Scripting Language extension are documented in th
 
 ## [Unreleased]
 
+## [1.0.0-alpha.5] - 2026-12-24
+
+### Added
+
+- Struct and enum names are highlighted as types, for example `GUI` in `GUI *g` and `Maths` in `Maths.Pow`.
+- `#module` is highlighted as a preprocessor directive.
+
+### Changed
+
+- Variables use the scope `variable` instead of `variable.other`, so that themes such as Falcon Light do not color them the same as types.
+
 ## [1.0.0-alpha.4] - 2026-12-24
 
 ### Fixed
