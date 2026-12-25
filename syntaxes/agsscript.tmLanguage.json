@@ -38,11 +38,11 @@
             "patterns": [
                 {
                     "name": "meta.preprocessor.macro.agsscript",
-                    "begin": "^\\s*(#)\\s*(define|undef)\\b\\s*([A-Za-z_]\\w*)?",
+                    "begin": "^\\s*((#)\\s*(?:define|undef))\\b\\s*([A-Za-z_]\\w*)?",
                     "end": "$",
                     "beginCaptures": {
-                        "1": { "name": "punctuation.definition.directive.agsscript" },
-                        "2": { "name": "keyword.control.directive.agsscript" },
+                        "1": { "name": "keyword.control.directive.agsscript" },
+                        "2": { "name": "punctuation.definition.directive.agsscript" },
                         "3": { "name": "entity.name.function.preprocessor.agsscript" }
                     },
                     "patterns": [
@@ -57,11 +57,11 @@
                 },
                 {
                     "name": "meta.preprocessor.conditional.agsscript",
-                    "begin": "^\\s*(#)\\s*(ifdef|ifndef)\\b",
+                    "begin": "^\\s*((#)\\s*(?:ifdef|ifndef))\\b",
                     "end": "$",
                     "beginCaptures": {
-                        "1": { "name": "punctuation.definition.directive.agsscript" },
-                        "2": { "name": "keyword.control.directive.conditional.agsscript" }
+                        "1": { "name": "keyword.control.directive.conditional.agsscript" },
+                        "2": { "name": "punctuation.definition.directive.agsscript" }
                     },
                     "patterns": [
                         { "include": "#comments" },
@@ -70,11 +70,11 @@
                 },
                 {
                     "name": "meta.preprocessor.conditional.version.agsscript",
-                    "begin": "^\\s*(#)\\s*(ifver|ifnver)\\b",
+                    "begin": "^\\s*((#)\\s*(?:ifver|ifnver))\\b",
                     "end": "$",
                     "beginCaptures": {
-                        "1": { "name": "punctuation.definition.directive.agsscript" },
-                        "2": { "name": "keyword.control.directive.conditional.agsscript" }
+                        "1": { "name": "keyword.control.directive.conditional.agsscript" },
+                        "2": { "name": "punctuation.definition.directive.agsscript" }
                     },
                     "patterns": [
                         { "include": "#comments" },
@@ -83,29 +83,29 @@
                 },
                 {
                     "name": "meta.preprocessor.agsscript",
-                    "match": "^\\s*(#)\\s*(else|endif)\\b",
+                    "match": "^\\s*((#)\\s*(?:else|endif))\\b",
                     "captures": {
-                        "1": { "name": "punctuation.definition.directive.agsscript" },
-                        "2": { "name": "keyword.control.directive.conditional.agsscript" }
+                        "1": { "name": "keyword.control.directive.conditional.agsscript" },
+                        "2": { "name": "punctuation.definition.directive.agsscript" }
                     }
                 },
                 {
                     "name": "meta.preprocessor.diagnostic.agsscript",
-                    "begin": "^\\s*(#)\\s*(error)\\b",
+                    "begin": "^\\s*((#)\\s*(?:error))\\b",
                     "end": "$",
                     "beginCaptures": {
-                        "1": { "name": "punctuation.definition.directive.agsscript" },
-                        "2": { "name": "keyword.control.directive.diagnostic.agsscript" }
+                        "1": { "name": "keyword.control.directive.diagnostic.agsscript" },
+                        "2": { "name": "punctuation.definition.directive.agsscript" }
                     },
                     "contentName": "string.unquoted.agsscript"
                 },
                 {
                     "name": "meta.preprocessor.region.agsscript",
-                    "begin": "^\\s*(#)\\s*(region|endregion|sectionstart|sectionend)\\b",
+                    "begin": "^\\s*((#)\\s*(?:region|endregion|sectionstart|sectionend))\\b",
                     "end": "$",
                     "beginCaptures": {
-                        "1": { "name": "punctuation.definition.directive.agsscript" },
-                        "2": { "name": "keyword.control.directive.agsscript" }
+                        "1": { "name": "keyword.control.directive.agsscript" },
+                        "2": { "name": "punctuation.definition.directive.agsscript" }
                     },
                     "contentName": "entity.name.section.agsscript"
                 }
