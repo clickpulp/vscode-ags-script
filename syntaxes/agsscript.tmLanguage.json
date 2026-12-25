@@ -8,6 +8,7 @@
         { "include": "#strings" },
         { "include": "#chars" },
         { "include": "#numbers" },
+        { "include": "#type-names" },
         { "include": "#keywords" },
         { "include": "#types" },
         { "include": "#operators" },
@@ -101,7 +102,7 @@
                 },
                 {
                     "name": "meta.preprocessor.region.agsscript",
-                    "begin": "^\\s*((#)\\s*(?:region|endregion|sectionstart|sectionend))\\b",
+                    "begin": "^\\s*((#)\\s*(?:region|endregion|sectionstart|sectionend|module))\\b",
                     "end": "$",
                     "beginCaptures": {
                         "1": { "name": "keyword.control.directive.agsscript" },
@@ -170,6 +171,110 @@
                 {
                     "name": "constant.numeric.integer.agsscript",
                     "match": "\\b\\d(?:'?\\d)*\\b"
+                }
+            ]
+        },
+        "type-names": {
+            "comment": "Names of structs and enums. The grammar cannot look types up, so these go by position and must come before keywords.",
+            "patterns": [
+                {
+                    "comment": "struct X, enum X",
+                    "match": "\\b(struct|enum)\\s+((?!(?:if|else|while|do|for|switch|case|default|break|continue|return|fallthrough|new|as|struct|enum|attribute|autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format|this|base|null|true|false|char|short|int|long|float|string|void|bool|String|function)\\b)[A-Za-z_]\\w*\\b)",
+                    "captures": {
+                        "1": {
+                            "name": "storage.type.struct.agsscript"
+                        },
+                        "2": {
+                            "name": "entity.name.type.agsscript"
+                        }
+                    }
+                },
+                {
+                    "comment": "extends X",
+                    "match": "\\b(extends)\\s+((?!(?:if|else|while|do|for|switch|case|default|break|continue|return|fallthrough|new|as|struct|enum|attribute|autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format|this|base|null|true|false|char|short|int|long|float|string|void|bool|String|function)\\b)[A-Za-z_]\\w*\\b)",
+                    "captures": {
+                        "1": {
+                            "name": "storage.modifier.agsscript"
+                        },
+                        "2": {
+                            "name": "entity.name.type.agsscript"
+                        }
+                    }
+                },
+                {
+                    "comment": "Extender function: (static X)",
+                    "match": "\\b(static)\\s+((?!(?:if|else|while|do|for|switch|case|default|break|continue|return|fallthrough|new|as|struct|enum|attribute|autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format|this|base|null|true|false|char|short|int|long|float|string|void|bool|String|function)\\b)[A-Za-z_]\\w*\\b)(?=\\s*\\))",
+                    "captures": {
+                        "1": {
+                            "name": "storage.modifier.agsscript"
+                        },
+                        "2": {
+                            "name": "entity.name.type.agsscript"
+                        }
+                    }
+                },
+                {
+                    "comment": "new X",
+                    "match": "\\b(new)\\s+((?!(?:if|else|while|do|for|switch|case|default|break|continue|return|fallthrough|new|as|struct|enum|attribute|autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format|this|base|null|true|false|char|short|int|long|float|string|void|bool|String|function)\\b)[A-Za-z_]\\w*\\b)",
+                    "captures": {
+                        "1": {
+                            "name": "keyword.operator.new.agsscript"
+                        },
+                        "2": {
+                            "name": "entity.name.type.agsscript"
+                        }
+                    }
+                },
+                {
+                    "comment": "expr as X",
+                    "match": "\\b(as)\\s+((?!(?:if|else|while|do|for|switch|case|default|break|continue|return|fallthrough|new|as|struct|enum|attribute|autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format|this|base|null|true|false|char|short|int|long|float|string|void|bool|String|function)\\b)[A-Za-z_]\\w*\\b)",
+                    "captures": {
+                        "1": {
+                            "name": "keyword.operator.cast.agsscript"
+                        },
+                        "2": {
+                            "name": "entity.name.type.agsscript"
+                        }
+                    }
+                },
+                {
+                    "comment": "X::Member",
+                    "name": "entity.name.type.agsscript",
+                    "match": "\\b(?!(?:if|else|while|do|for|switch|case|default|break|continue|return|fallthrough|new|as|struct|enum|attribute|autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format|this|base|null|true|false|char|short|int|long|float|string|void|bool|String|function)\\b)[A-Za-z_]\\w*\\b(?=\\s*::)"
+                },
+                {
+                    "comment": "X name, X[] name: two names in a row only occur in declarations",
+                    "name": "entity.name.type.agsscript",
+                    "match": "(?<!\\.)\\b(?!(?:if|else|while|do|for|switch|case|default|break|continue|return|fallthrough|new|as|struct|enum|attribute|autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format|this|base|null|true|false|char|short|int|long|float|string|void|bool|String|function)\\b)[A-Za-z_]\\w*\\b(?=(?:\\s*\\[\\s*\\])+\\s*[A-Za-z_]|\\s+(?!as\\b)[A-Za-z_])"
+                },
+                {
+                    "comment": "X*, X*) and X*[]: '*' cannot be multiplication before these",
+                    "name": "entity.name.type.agsscript",
+                    "match": "(?<!\\.)\\b(?!(?:if|else|while|do|for|switch|case|default|break|continue|return|fallthrough|new|as|struct|enum|attribute|autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format|this|base|null|true|false|char|short|int|long|float|string|void|bool|String|function)\\b)[A-Za-z_]\\w*\\b(?=\\s*\\*\\s*[\\[,)])"
+                },
+                {
+                    "comment": "X *name or X* name: uneven spacing around '*', not after an operator",
+                    "name": "entity.name.type.agsscript",
+                    "match": "(?<![-+*/%=<>&|^!?:\\[.])(?<![-+*/%=<>&|^!?:\\[.]\\s)\\b(?=[A-Z])(?!(?:if|else|while|do|for|switch|case|default|break|continue|return|fallthrough|new|as|struct|enum|attribute|autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format|this|base|null|true|false|char|short|int|long|float|string|void|bool|String|function)\\b)[A-Za-z_]\\w*\\b(?=\\s+\\*[A-Za-z_]|\\*\\s+[A-Za-z_])"
+                },
+                {
+                    "comment": "X * name after a qualifier",
+                    "name": "entity.name.type.agsscript",
+                    "match": "(?<=\\b(?:import|attribute|readonly|static|const|protected|writeprotected|managed|autoptr)\\s)(?!(?:if|else|while|do|for|switch|case|default|break|continue|return|fallthrough|new|as|struct|enum|attribute|autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format|this|base|null|true|false|char|short|int|long|float|string|void|bool|String|function)\\b)[A-Za-z_]\\w*\\b(?=\\s*\\*\\s*[A-Za-z_])"
+                },
+                {
+                    "comment": "X*name at the start of a line, with any spacing",
+                    "match": "^\\s*((?!(?:if|else|while|do|for|switch|case|default|break|continue|return|fallthrough|new|as|struct|enum|attribute|autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format|this|base|null|true|false|char|short|int|long|float|string|void|bool|String|function)\\b)[A-Za-z_]\\w*\\b)(?=\\s*\\*\\s*[A-Za-z_]\\w*\\s*(?:[=;,(\\[]|$))",
+                    "captures": {
+                        "1": {
+                            "name": "entity.name.type.agsscript"
+                        }
+                    }
+                },
+                {
+                    "comment": "X.Member: static access. A guess from the capital first letter; default GUI control names such as Button1 are left out",
+                    "name": "entity.name.type.agsscript",
+                    "match": "(?<!\\.)\\b(?=[A-Z])(?!(?:Button|InvWindow|Label|ListBox|Slider|TextBox)\\d+\\b)(?!(?:if|else|while|do|for|switch|case|default|break|continue|return|fallthrough|new|as|struct|enum|attribute|autoptr|builtin|const|export|extends|import|_tryimport|internalstring|managed|managedbase|noloopcheck|overridable|override|protected|readonly|static|writeprotected|__format|this|base|null|true|false|char|short|int|long|float|string|void|bool|String|function)\\b)[A-Za-z_]\\w*\\b(?=\\s*\\.\\s*[A-Za-z_])"
                 }
             ]
         },
@@ -304,7 +409,8 @@
         "identifiers": {
             "patterns": [
                 {
-                    "name": "variable.other.agsscript",
+                    "comment": "Plain 'variable', since some themes color 'variable.other' the same as types",
+                    "name": "variable.agsscript",
                     "match": "\\b[A-Za-z_]\\w*\\b"
                 }
             ]
