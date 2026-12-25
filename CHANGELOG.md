@@ -4,6 +4,12 @@ All notable changes to the AGS Scripting Language extension are documented in th
 
 ## [Unreleased]
 
+## [1.0.0-alpha.4] - 2026-12-24
+
+### Fixed
+
+- The `#` of a preprocessor directive is now colored the same as the directive name.
+
 ## [1.0.0-alpha.3] - 2026-12-21
 
 ### Changed
