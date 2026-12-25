@@ -2,7 +2,7 @@
   "name": "vscode-ags-script",
   "displayName": "AGS Scripting Language",
   "description": "Adventure Game Studio (AGS) scripting language support.",
-  "version": "1.0.0-alpha.4",
+  "version": "1.0.0-alpha.5",
   "publisher": "clickpulp",
   "author": {
     "name": "Clickpulp, LLC",
